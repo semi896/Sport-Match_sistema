@@ -1,4 +1,6 @@
-export const API_URL = 'http://localhost:8080';
+export const API_URL = location.hostname === 'localhost'
+  ? 'http://localhost:8080'
+  : 'https://REEMPLAZAR-CON-LINK-DE-RENDER.onrender.com';
 
 export const LANDING_URL = 'https://semi896.github.io/Sport-Match-Landing-Page/';
 
