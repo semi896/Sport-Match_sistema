@@ -1,0 +1,72 @@
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.chip {
+    border: 1px solid var(--sm-borde);
+    background: #ffffff;
+    color: var(--sm-texto);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.chip-activo {
+    background: var(--sm-primario);
+    border-color: var(--sm-primario);
+    color: #ffffff;
+}
+
+.filtros {
+    margin-bottom: 24px;
+    border-radius: 12px;
+}
+
+.grilla-filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 0 16px;
+}
+
+.fila-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.espacio {
+    flex: 1;
+}
+
+.contador {
+    font-weight: 500;
+    margin: 0 0 16px;
+}
+
+.grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+@media (max-width: 1023px) {
+    .grilla-filtros {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .texto {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 767px) {
+    .grilla-filtros {
+        grid-template-columns: 1fr;
+    }
+}

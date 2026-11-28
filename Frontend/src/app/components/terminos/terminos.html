@@ -1,0 +1,10 @@
+<article class="pagina pagina-angosta">
+    <h1>{{ 'terminos.titulo' | t }}</h1>
+    <p class="subtitulo">{{ 'terminos.actualizado' | t }}</p>
+    @for (seccion of secciones; track seccion) {
+        <section>
+            <h2>{{ 'terminos.' + seccion + '_t' | t }}</h2>
+            <p>{{ 'terminos.' + seccion + '_p' | t }}</p>
+        </section>
+    }
+</article>

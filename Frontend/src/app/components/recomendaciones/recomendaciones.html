@@ -1,0 +1,32 @@
+<section class="pagina">
+    <h1>{{ 'rec.titulo' | t }}</h1>
+    <p class="subtitulo">{{ 'rec.subtitulo' | t }}</p>
+
+    @if (cargando()) {
+        <div class="cargando"><mat-spinner diameter="48" [attr.aria-label]="'general.cargando' | t"></mat-spinner></div>
+    } @else if (error()) {
+        <p class="mensaje-error" role="alert">{{ error() }}</p>
+    } @else if (recomendaciones().length === 0) {
+        <div class="vacio">
+            <mat-icon aria-hidden="true">tips_and_updates</mat-icon>
+            <p>{{ 'rec.vacio' | t }}</p>
+            <a mat-flat-button routerLink="/perfil">{{ 'rec.ir_perfil' | t }}</a>
+        </div>
+    } @else {
+        <div class="grilla">
+            @for (r of recomendaciones(); track r.actividad.actividadId) {
+                <article class="recomendacion">
+                    <div class="coincidencia">
+                        <span>{{ 'rec.puntaje' | t }}: <strong>{{ porcentaje(r.puntaje) }}%</strong></span>
+                        <ul class="motivos">
+                            @for (motivo of r.motivos; track motivo) {
+                                <li><mat-icon aria-hidden="true">check</mat-icon>{{ motivo }}</li>
+                            }
+                        </ul>
+                    </div>
+                    <app-tarjeta-actividad [actividad]="r.actividad" />
+                </article>
+            }
+        </div>
+    }
+</section>

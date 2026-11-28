@@ -1,0 +1,112 @@
+<section class="pagina pagina-angosta">
+    <mat-card class="tarjeta-registro">
+        <mat-card-content>
+            <h1>{{ 'registro.titulo' | t }}</h1>
+            <p class="subtitulo">{{ 'registro.subtitulo' | t }}</p>
+
+            <form #formulario="ngForm" (ngSubmit)="registrar(formulario)" novalidate>
+                <p id="tipo-cuenta" class="etiqueta">{{ 'registro.tipo_cuenta' | t }}</p>
+                <mat-button-toggle-group class="tipo-cuenta" name="rol" [(ngModel)]="datos.rol" aria-labelledby="tipo-cuenta">
+                    <mat-button-toggle value="JUGADOR">{{ 'registro.soy_jugador' | t }}</mat-button-toggle>
+                    <mat-button-toggle value="ORGANIZADOR">{{ 'registro.soy_organizador' | t }}</mat-button-toggle>
+                </mat-button-toggle-group>
+
+                <mat-form-field class="campo" appearance="outline">
+                    <mat-label>{{ 'campo.nombre' | t }}</mat-label>
+                    <input matInput name="nombre" [(ngModel)]="datos.nombre" required maxlength="100" autocomplete="name" #campoNombre="ngModel">
+                    @if (campoNombre.invalid && campoNombre.touched) {
+                        <mat-error>{{ 'validacion.obligatorio' | t }}</mat-error>
+                    }
+                </mat-form-field>
+
+                <div class="fila-campos">
+                    <mat-form-field class="campo" appearance="outline">
+                        <mat-label>{{ 'campo.email' | t }}</mat-label>
+                        <input matInput type="email" name="email" [(ngModel)]="datos.email" required email autocomplete="email" #campoEmail="ngModel">
+                        @if (campoEmail.invalid && campoEmail.touched) {
+                            <mat-error>{{ (campoEmail.errors?.['required'] ? 'validacion.obligatorio' : 'validacion.email') | t }}</mat-error>
+                        }
+                    </mat-form-field>
+                    <mat-form-field class="campo" appearance="outline">
+                        <mat-label>{{ 'campo.contrasena' | t }}</mat-label>
+                        <input matInput type="password" name="contrasena" [(ngModel)]="datos.contrasena" required minlength="6" autocomplete="new-password" #campoContrasena="ngModel">
+                        @if (campoContrasena.invalid && campoContrasena.touched) {
+                            <mat-error>{{ (campoContrasena.errors?.['required'] ? 'validacion.obligatorio' : 'validacion.contrasena') | t }}</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+
+                @if (datos.rol === 'JUGADOR') {
+                    <div class="fila-campos">
+                        <mat-form-field class="campo" appearance="outline">
+                            <mat-label>{{ 'campo.deporte_favorito' | t }}</mat-label>
+                            <mat-select name="deporteId" [(ngModel)]="datos.deporteId" required #campoDeporte="ngModel">
+                                @for (deporte of deportes(); track deporte.deporteId) {
+                                    <mat-option [value]="deporte.deporteId">{{ deporte.nombre | t:'deporte' }}</mat-option>
+                                }
+                            </mat-select>
+                            @if (campoDeporte.invalid && campoDeporte.touched) {
+                                <mat-error>{{ 'validacion.obligatorio' | t }}</mat-error>
+                            }
+                        </mat-form-field>
+                        <mat-form-field class="campo" appearance="outline">
+                            <mat-label>{{ 'campo.nivel' | t }}</mat-label>
+                            <mat-select name="nivel" [(ngModel)]="datos.nivel" required>
+                                @for (nivel of niveles; track nivel) {
+                                    <mat-option [value]="nivel">{{ nivel | t:'nivel' }}</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="fila-campos">
+                        <mat-form-field class="campo" appearance="outline">
+                            <mat-label>{{ 'campo.distrito' | t }}</mat-label>
+                            <mat-select name="distrito" [(ngModel)]="datos.distrito" required #campoDistrito="ngModel">
+                                @for (distrito of distritos; track distrito) {
+                                    <mat-option [value]="distrito">{{ distrito }}</mat-option>
+                                }
+                            </mat-select>
+                            @if (campoDistrito.invalid && campoDistrito.touched) {
+                                <mat-error>{{ 'validacion.obligatorio' | t }}</mat-error>
+                            }
+                        </mat-form-field>
+                        <mat-form-field class="campo" appearance="outline">
+                            <mat-label>{{ 'campo.fecha_nacimiento' | t }}</mat-label>
+                            <input matInput type="date" name="fechaNacimiento" [(ngModel)]="datos.fechaNacimiento">
+                        </mat-form-field>
+                    </div>
+                } @else {
+                    <div class="fila-campos">
+                        <mat-form-field class="campo" appearance="outline">
+                            <mat-label>{{ 'campo.organizacion' | t }}</mat-label>
+                            <input matInput name="organizacion" [(ngModel)]="datos.organizacion" required maxlength="100" #campoOrganizacion="ngModel">
+                            @if (campoOrganizacion.invalid && campoOrganizacion.touched) {
+                                <mat-error>{{ 'validacion.obligatorio' | t }}</mat-error>
+                            }
+                        </mat-form-field>
+                        <mat-form-field class="campo" appearance="outline">
+                            <mat-label>{{ 'campo.telefono' | t }}</mat-label>
+                            <input matInput type="tel" name="telefono" [(ngModel)]="datos.telefono" pattern="[0-9]{9}" autocomplete="tel" #campoTelefono="ngModel">
+                            @if (campoTelefono.invalid && campoTelefono.touched) {
+                                <mat-error>{{ 'validacion.telefono' | t }}</mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
+                }
+
+                <mat-checkbox name="aceptaTerminos" [(ngModel)]="aceptaTerminos">
+                    {{ 'registro.acepto' | t }} <a routerLink="/terminos" target="_blank">{{ 'footer.terminos' | t }}</a>
+                </mat-checkbox>
+
+                <p class="mensaje-error" role="alert" aria-live="assertive">{{ error() }}</p>
+
+                <button mat-flat-button class="boton-ancho" type="submit" [disabled]="enviando()">{{ 'registro.boton' | t }}</button>
+            </form>
+
+            <p class="pie-formulario">
+                {{ 'registro.tengo_cuenta' | t }}
+                <a routerLink="/login">{{ 'menu.iniciar_sesion' | t }}</a>
+            </p>
+        </mat-card-content>
+    </mat-card>
+</section>

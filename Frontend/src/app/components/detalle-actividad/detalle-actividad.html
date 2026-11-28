@@ -1,0 +1,141 @@
+<section class="pagina">
+    <a mat-button routerLink="/actividades" class="volver">
+        <mat-icon aria-hidden="true">arrow_back</mat-icon>
+        {{ 'actividad.volver' | t }}
+    </a>
+
+    @if (cargando()) {
+        <div class="cargando"><mat-spinner diameter="48" [attr.aria-label]="'general.cargando' | t"></mat-spinner></div>
+    } @else if (error()) {
+        <p class="mensaje-error" role="alert">{{ error() }}</p>
+    } @else if (actividad(); as a) {
+        <div class="cabecera">
+            <div>
+                <p class="deporte">{{ a.nombreDeporte | t:'deporte' }} · {{ a.nivel | t:'nivel' }}</p>
+                <h1>{{ a.nombre }}</h1>
+                <span [class]="claseEstado(a.estado)">{{ a.estado | t:'estado' }}</span>
+            </div>
+            <div class="acciones-cabecera">
+                @if (esPropietario()) {
+                    <a mat-stroked-button [routerLink]="['/organizador/actividades', a.actividadId, 'editar']">
+                        <mat-icon aria-hidden="true">edit</mat-icon>{{ 'actividad.editar' | t }}
+                    </a>
+                    <a mat-flat-button [routerLink]="['/organizador/actividades', a.actividadId, 'participantes']">
+                        <mat-icon aria-hidden="true">groups</mat-icon>{{ 'actividad.gestionar' | t }}
+                    </a>
+                }
+                @if (auth.esJugador()) {
+                    @if (inscrito()) {
+                        <span class="inscrito"><mat-icon aria-hidden="true">check_circle</mat-icon>{{ 'actividad.inscrito' | t }}</span>
+                        <button mat-stroked-button type="button" (click)="cancelarInscripcion()" [disabled]="procesando()">
+                            {{ 'actividad.cancelar_inscripcion' | t }}
+                        </button>
+                    } @else if (a.estado === 'Disponible') {
+                        <button mat-flat-button class="boton-participar" type="button" (click)="participar()" [disabled]="procesando()">
+                            <mat-icon aria-hidden="true">how_to_reg</mat-icon>{{ 'actividad.participar' | t }}
+                        </button>
+                    } @else {
+                        <span class="no-disponible">{{ 'actividad.no_disponible' | t }}</span>
+                    }
+                }
+                @if (!auth.estaLogueado()) {
+                    <a mat-flat-button routerLink="/login">{{ 'actividad.inicia_sesion' | t }}</a>
+                }
+            </div>
+        </div>
+
+        <div class="columnas">
+            <div class="principal">
+                <mat-card appearance="outlined" class="bloque">
+                    <mat-card-content>
+                        <dl class="datos">
+                            <div>
+                                <dt><mat-icon aria-hidden="true">event</mat-icon>{{ 'actividad.fecha' | t }}</dt>
+                                <dd>{{ a.fechaHora | fecha }}</dd>
+                            </div>
+                            <div>
+                                <dt><mat-icon aria-hidden="true">place</mat-icon>{{ 'actividad.lugar' | t }}</dt>
+                                <dd>
+                                    {{ a.direccionUbicacion }} · {{ a.distrito }}
+                                    @if (a.latitud && a.longitud) {
+                                        <a class="enlace-mapa" [href]="urlMapa(a)" target="_blank" rel="noopener">{{ 'actividad.como_llegar' | t }}</a>
+                                    }
+                                </dd>
+                            </div>
+                            <div>
+                                <dt><mat-icon aria-hidden="true">groups</mat-icon>{{ 'actividad.cupos' | t }}</dt>
+                                <dd><strong>{{ a.cuposDisponibles }}</strong> {{ 'actividad.cupos_libres' | t }} ({{ a.inscritos }} {{ 'actividad.de' | t }} {{ a.cupos }})</dd>
+                            </div>
+                            <div>
+                                <dt><mat-icon aria-hidden="true">flag</mat-icon>{{ 'actividad.organiza' | t }}</dt>
+                                <dd>{{ a.nombreOrganizacion }}</dd>
+                            </div>
+                        </dl>
+                        @if (a.descripcion) {
+                            <h2 class="titulo-bloque">{{ 'actividad.descripcion' | t }}</h2>
+                            <p>{{ a.descripcion }}</p>
+                        }
+                    </mat-card-content>
+                </mat-card>
+
+                <mat-card appearance="outlined" class="bloque">
+                    <mat-card-content>
+                        <h2 class="titulo-bloque">{{ 'actividad.participantes' | t }}</h2>
+                        @if (!auth.estaLogueado()) {
+                            <p>{{ 'actividad.participantes_login' | t }}</p>
+                        } @else if (participantes().length === 0) {
+                            <p>{{ 'actividad.sin_participantes' | t }}</p>
+                        } @else {
+                            <ul class="participantes">
+                                @for (p of participantes(); track p.usuarioId) {
+                                    <li>
+                                        <mat-icon aria-hidden="true">person</mat-icon>
+                                        <div class="info-participante">
+                                            <strong>{{ p.nombre }}</strong>
+                                            <span>{{ p.nivel | t:'nivel' }}@if (p.edad) { · {{ p.edad }} {{ 'actividad.anios' | t }} }@if (p.distrito) { · {{ p.distrito }} }</span>
+                                        </div>
+                                        @if (p.usuarioId !== auth.sesion()?.usuarioId) {
+                                            <button mat-icon-button type="button" (click)="reportar('USUARIO', p.usuarioId, p.nombre)"
+                                                    [attr.aria-label]="('actividad.reportar_perfil' | t) + ': ' + p.nombre">
+                                                <mat-icon>flag</mat-icon>
+                                            </button>
+                                        }
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </mat-card-content>
+                </mat-card>
+            </div>
+
+            <aside class="lateral">
+                <mat-card appearance="outlined" class="bloque clima">
+                    <mat-card-content>
+                        <h2 class="titulo-bloque">{{ 'clima.titulo' | t }}</h2>
+                        @if (clima(); as c) {
+                            @if (c.disponible) {
+                                <div class="clima-principal">
+                                    <mat-icon aria-hidden="true">{{ iconoClima(c.codigoClima) }}</mat-icon>
+                                    <span>{{ textoClima(c.codigoClima) }}</span>
+                                </div>
+                                <p>{{ 'clima.max' | t }}: <strong>{{ c.temperaturaMaxima }} °C</strong> · {{ 'clima.min' | t }}: <strong>{{ c.temperaturaMinima }} °C</strong></p>
+                                @if (c.probabilidadLluvia !== null) {
+                                    <p>{{ 'clima.lluvia' | t }}: <strong>{{ c.probabilidadLluvia }}%</strong></p>
+                                }
+                            }
+                            <p class="fuente">{{ c.mensaje }}</p>
+                        } @else {
+                            <mat-spinner diameter="32" [attr.aria-label]="'general.cargando' | t"></mat-spinner>
+                        }
+                    </mat-card-content>
+                </mat-card>
+
+                @if (auth.estaLogueado() && !esPropietario()) {
+                    <button mat-button class="reportar" type="button" (click)="reportar('ACTIVIDAD', a.actividadId, a.nombre)">
+                        <mat-icon aria-hidden="true">flag</mat-icon>{{ 'actividad.reportar' | t }}
+                    </button>
+                }
+            </aside>
+        </div>
+    }
+</section>

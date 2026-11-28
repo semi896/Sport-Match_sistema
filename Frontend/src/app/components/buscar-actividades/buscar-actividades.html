@@ -1,0 +1,83 @@
+<section class="pagina">
+    <h1>{{ 'buscar.titulo' | t }}</h1>
+    <p class="subtitulo">{{ 'buscar.subtitulo' | t }}</p>
+
+    <div class="chips" role="group" [attr.aria-label]="'campo.deporte' | t">
+        <button type="button" class="chip" [class.chip-activo]="!filtro.deporteId" [attr.aria-pressed]="!filtro.deporteId" (click)="elegirDeporte(null)">
+            {{ 'buscar.todos' | t }}
+        </button>
+        @for (deporte of deportes(); track deporte.deporteId) {
+            <button type="button" class="chip" [class.chip-activo]="filtro.deporteId === deporte.deporteId"
+                    [attr.aria-pressed]="filtro.deporteId === deporte.deporteId" (click)="elegirDeporte(deporte.deporteId)">
+                {{ deporte.nombre | t:'deporte' }}
+            </button>
+        }
+    </div>
+
+    <mat-card class="filtros" appearance="outlined">
+        <mat-card-content>
+            <form (ngSubmit)="buscar()" role="search" [attr.aria-label]="'buscar.filtros' | t">
+                <div class="grilla-filtros">
+                    <mat-form-field class="campo texto" appearance="outline">
+                        <mat-label>{{ 'campo.texto_busqueda' | t }}</mat-label>
+                        <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+                        <input matInput name="texto" [(ngModel)]="filtro.texto">
+                    </mat-form-field>
+                    <mat-form-field class="campo" appearance="outline">
+                        <mat-label>{{ 'campo.distrito' | t }}</mat-label>
+                        <mat-select name="distrito" [(ngModel)]="filtro.distrito">
+                            <mat-option value="">{{ 'buscar.todos' | t }}</mat-option>
+                            @for (distrito of distritos; track distrito) {
+                                <mat-option [value]="distrito">{{ distrito }}</mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field class="campo" appearance="outline">
+                        <mat-label>{{ 'campo.fecha' | t }}</mat-label>
+                        <input matInput type="date" name="fecha" [(ngModel)]="filtro.fecha">
+                    </mat-form-field>
+                    <mat-form-field class="campo" appearance="outline">
+                        <mat-label>{{ 'campo.nivel' | t }}</mat-label>
+                        <mat-select name="nivel" [(ngModel)]="filtro.nivel">
+                            <mat-option value="">{{ 'buscar.todos' | t }}</mat-option>
+                            @for (nivel of niveles; track nivel) {
+                                <mat-option [value]="nivel">{{ nivel | t:'nivel' }}</mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="fila-acciones">
+                    <mat-checkbox name="soloConCupos" [(ngModel)]="filtro.soloConCupos">{{ 'campo.solo_cupos' | t }}</mat-checkbox>
+                    <span class="espacio"></span>
+                    <button mat-button type="button" (click)="limpiar()">{{ 'buscar.limpiar' | t }}</button>
+                    <button mat-flat-button type="submit">
+                        <mat-icon aria-hidden="true">search</mat-icon>
+                        {{ 'buscar.boton' | t }}
+                    </button>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+
+    <div aria-live="polite">
+        @if (cargando()) {
+            <div class="cargando"><mat-spinner diameter="48" [attr.aria-label]="'general.cargando' | t"></mat-spinner></div>
+        } @else if (error()) {
+            <p class="mensaje-error" role="alert">{{ error() }}</p>
+        } @else {
+            <p class="contador">{{ actividades().length }} {{ 'buscar.resultados' | t }}</p>
+            @if (actividades().length === 0) {
+                <div class="vacio">
+                    <mat-icon aria-hidden="true">sports</mat-icon>
+                    <p>{{ 'buscar.sin_resultados' | t }}</p>
+                </div>
+            } @else {
+                <div class="grilla">
+                    @for (actividad of actividades(); track actividad.actividadId) {
+                        <app-tarjeta-actividad [actividad]="actividad" />
+                    }
+                </div>
+            }
+        }
+    </div>
+</section>

@@ -1,0 +1,14 @@
+.nombre {
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.ayuda {
+    color: #5c636a;
+    margin: 0 0 16px;
+}
+
+mat-dialog-content {
+    min-width: 280px;
+    max-width: 480px;
+}

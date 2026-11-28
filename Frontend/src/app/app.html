@@ -1,0 +1,81 @@
+<a class="saltar" href="#contenido">{{ 'app.saltar' | t }}</a>
+
+<mat-toolbar class="barra" role="banner">
+    <a class="marca" routerLink="/" [attr.aria-label]="'app.nombre' | t">
+        <mat-icon aria-hidden="true">sports_soccer</mat-icon>
+        <span>Sport<strong>Match</strong></span>
+    </a>
+
+    <nav class="enlaces" [attr.aria-label]="'nav.principal' | t">
+        <a mat-button routerLink="/actividades" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">{{ 'menu.buscar' | t }}</a>
+        @if (auth.esJugador()) {
+            <a mat-button routerLink="/mis-actividades" routerLinkActive="activo">{{ 'menu.mis_actividades' | t }}</a>
+            <a mat-button routerLink="/recomendaciones" routerLinkActive="activo">{{ 'menu.recomendaciones' | t }}</a>
+        }
+        @if (auth.esOrganizador()) {
+            <a mat-button routerLink="/organizador/actividades/nueva" routerLinkActive="activo">{{ 'menu.crear_evento' | t }}</a>
+            <a mat-button routerLink="/organizador/actividades" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">{{ 'menu.mis_eventos' | t }}</a>
+        }
+    </nav>
+
+    <span class="espacio"></span>
+
+    <button mat-button class="idioma" type="button" (click)="i18n.cambiar()" [attr.aria-label]="'menu.cambiar_idioma' | t">
+        <mat-icon aria-hidden="true">language</mat-icon>
+        {{ i18n.idioma() === 'es' ? 'EN' : 'ES' }}
+    </button>
+
+    @if (auth.estaLogueado()) {
+        <button mat-button type="button" [matMenuTriggerFor]="menuUsuario" [attr.aria-label]="'menu.usuario' | t">
+            <mat-icon aria-hidden="true">account_circle</mat-icon>
+            <span class="nombre-usuario">{{ auth.sesion()?.nombre }}</span>
+        </button>
+        <mat-menu #menuUsuario="matMenu">
+            <a mat-menu-item routerLink="/perfil">
+                <mat-icon aria-hidden="true">person</mat-icon>
+                <span>{{ 'menu.perfil' | t }}</span>
+            </a>
+            <button mat-menu-item type="button" (click)="cerrarSesion()">
+                <mat-icon aria-hidden="true">logout</mat-icon>
+                <span>{{ 'menu.cerrar_sesion' | t }}</span>
+            </button>
+        </mat-menu>
+    } @else {
+        <a mat-button class="acceso" routerLink="/login">{{ 'menu.iniciar_sesion' | t }}</a>
+        <a mat-flat-button class="acceso registro" routerLink="/registro">{{ 'menu.registrarse' | t }}</a>
+    }
+
+    <button mat-icon-button class="boton-menu" type="button" [matMenuTriggerFor]="menuMovil" [attr.aria-label]="'menu.abrir' | t">
+        <mat-icon>menu</mat-icon>
+    </button>
+    <mat-menu #menuMovil="matMenu">
+        <a mat-menu-item routerLink="/actividades">{{ 'menu.buscar' | t }}</a>
+        @if (auth.esJugador()) {
+            <a mat-menu-item routerLink="/mis-actividades">{{ 'menu.mis_actividades' | t }}</a>
+            <a mat-menu-item routerLink="/recomendaciones">{{ 'menu.recomendaciones' | t }}</a>
+        }
+        @if (auth.esOrganizador()) {
+            <a mat-menu-item routerLink="/organizador/actividades/nueva">{{ 'menu.crear_evento' | t }}</a>
+            <a mat-menu-item routerLink="/organizador/actividades">{{ 'menu.mis_eventos' | t }}</a>
+        }
+        @if (!auth.estaLogueado()) {
+            <a mat-menu-item routerLink="/login">{{ 'menu.iniciar_sesion' | t }}</a>
+            <a mat-menu-item routerLink="/registro">{{ 'menu.registrarse' | t }}</a>
+        }
+    </mat-menu>
+</mat-toolbar>
+
+<main id="contenido" class="contenido" tabindex="-1">
+    <router-outlet />
+</main>
+
+<footer class="pie" role="contentinfo">
+    <p>{{ 'footer.derechos' | t }}</p>
+    <nav class="pie-enlaces" aria-label="Footer">
+        <a routerLink="/terminos">{{ 'footer.terminos' | t }}</a>
+        <a [href]="landingUrl" target="_blank" rel="noopener">{{ 'footer.landing' | t }}</a>
+        <button type="button" class="pie-idioma" (click)="i18n.cambiar()" [attr.aria-label]="'menu.cambiar_idioma' | t">
+            {{ 'footer.idioma' | t }}: {{ i18n.idioma() === 'es' ? 'Español' : 'English' }}
+        </button>
+    </nav>
+</footer>

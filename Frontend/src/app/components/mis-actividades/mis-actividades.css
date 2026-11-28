@@ -1,0 +1,61 @@
+.lista {
+    display: grid;
+    gap: 16px;
+}
+
+.item {
+    border-radius: 12px;
+}
+
+.contenido-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.info h2 {
+    font-size: 20px;
+    margin: 4px 0 8px;
+}
+
+.info p {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0;
+    color: #495057;
+}
+
+.info mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.deporte {
+    color: var(--sm-primario) !important;
+    font-weight: 500;
+}
+
+.detalle {
+    font-size: 14px;
+    color: #6c757d !important;
+}
+
+.lado {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.cancelar {
+    color: var(--sm-error);
+}
+
+@media (max-width: 767px) {
+    .lado {
+        align-items: flex-start;
+    }
+}

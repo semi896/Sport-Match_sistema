@@ -1,0 +1,112 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.saltar {
+    position: absolute;
+    left: 16px;
+    top: -48px;
+    background: #ffffff;
+    color: var(--sm-primario);
+    padding: 8px 16px;
+    border-radius: 8px;
+    z-index: 1000;
+}
+
+.saltar:focus {
+    top: 8px;
+}
+
+mat-toolbar.barra {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--sm-primario);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 20px;
+    margin-right: 16px;
+}
+
+.enlaces {
+    display: flex;
+    gap: 4px;
+}
+
+.barra a[mat-button], .barra button[mat-button], .barra button[mat-icon-button] {
+    color: #ffffff;
+}
+
+.barra a.activo {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.barra a.registro {
+    background: var(--sm-secundario);
+    color: #ffffff;
+}
+
+.espacio {
+    flex: 1 1 auto;
+}
+
+.boton-menu {
+    display: none;
+}
+
+.contenido {
+    flex: 1;
+    outline: none;
+}
+
+.pie {
+    background: var(--sm-texto);
+    color: #e9ecef;
+    padding: 24px 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.pie p {
+    margin: 0 0 8px;
+}
+
+.pie-enlaces {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.pie-enlaces a, .pie-idioma {
+    color: #ffffff;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+@media (max-width: 900px) {
+    .enlaces, .nombre-usuario, .acceso {
+        display: none;
+    }
+
+    .boton-menu {
+        display: inline-flex;
+    }
+}

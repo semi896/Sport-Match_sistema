@@ -1,0 +1,142 @@
+<section class="pagina">
+    <h1>{{ 'perfil.titulo' | t }}</h1>
+    <p class="subtitulo">{{ (auth.esJugador() ? 'perfil.subtitulo_jugador' : 'perfil.subtitulo_organizador') | t }}</p>
+
+    @if (error()) {
+        <p class="mensaje-error" role="alert">{{ error() }}</p>
+    }
+
+    <div class="columnas">
+        @if (perfil(); as p) {
+            <mat-card appearance="outlined" class="bloque">
+                <mat-card-content>
+                    <div class="encabezado-perfil">
+                        <mat-icon aria-hidden="true" class="avatar">account_circle</mat-icon>
+                        <div>
+                            <h2>{{ p.nombre }}</h2>
+                            <p>{{ p.email }}@if (p.edad) { · {{ 'perfil.edad' | t }}: {{ p.edad }} }</p>
+                        </div>
+                    </div>
+
+                    <form #formPerfil="ngForm" (ngSubmit)="guardarPerfil(formPerfil, p)" novalidate>
+                        <mat-form-field class="campo" appearance="outline">
+                            <mat-label>{{ 'campo.nombre' | t }}</mat-label>
+                            <input matInput name="nombre" [(ngModel)]="p.nombre" required maxlength="100">
+                        </mat-form-field>
+
+                        @if (auth.esJugador()) {
+                            <div class="fila-campos">
+                                <mat-form-field class="campo" appearance="outline">
+                                    <mat-label>{{ 'campo.deporte_favorito' | t }}</mat-label>
+                                    <mat-select name="deporteId" [(ngModel)]="p.deporteId">
+                                        @for (deporte of deportes(); track deporte.deporteId) {
+                                            <mat-option [value]="deporte.deporteId">{{ deporte.nombre | t:'deporte' }}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="campo" appearance="outline">
+                                    <mat-label>{{ 'campo.nivel' | t }}</mat-label>
+                                    <mat-select name="nivel" [(ngModel)]="p.nivel">
+                                        @for (nivel of niveles; track nivel) {
+                                            <mat-option [value]="nivel">{{ nivel | t:'nivel' }}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="fila-campos">
+                                <mat-form-field class="campo" appearance="outline">
+                                    <mat-label>{{ 'campo.distrito' | t }}</mat-label>
+                                    <mat-select name="distrito" [(ngModel)]="p.distrito">
+                                        @for (distrito of distritos; track distrito) {
+                                            <mat-option [value]="distrito">{{ distrito }}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="campo" appearance="outline">
+                                    <mat-label>{{ 'campo.fecha_nacimiento' | t }}</mat-label>
+                                    <input matInput type="date" name="fechaNacimiento" [(ngModel)]="p.fechaNacimiento">
+                                </mat-form-field>
+                            </div>
+                        } @else {
+                            <mat-form-field class="campo" appearance="outline">
+                                <mat-label>{{ 'campo.organizacion' | t }}</mat-label>
+                                <input matInput name="organizacion" [(ngModel)]="p.organizacion" maxlength="100">
+                            </mat-form-field>
+                            <mat-form-field class="campo" appearance="outline">
+                                <mat-label>{{ 'campo.telefono' | t }}</mat-label>
+                                <input matInput type="tel" name="telefono" [(ngModel)]="p.telefono" pattern="[0-9]{9}" #campoTelefono="ngModel">
+                                @if (campoTelefono.invalid && campoTelefono.touched) {
+                                    <mat-error>{{ 'validacion.telefono' | t }}</mat-error>
+                                }
+                            </mat-form-field>
+                        }
+
+                        <div class="acciones">
+                            <button mat-flat-button type="submit" [disabled]="guardando()">{{ 'perfil.guardar' | t }}</button>
+                        </div>
+                    </form>
+                </mat-card-content>
+            </mat-card>
+        } @else if (!error()) {
+            <div class="cargando"><mat-spinner diameter="48" [attr.aria-label]="'general.cargando' | t"></mat-spinner></div>
+        }
+
+        @if (auth.esJugador()) {
+            <mat-card appearance="outlined" class="bloque">
+                <mat-card-content>
+                    <h2>{{ 'disp.titulo' | t }}</h2>
+                    <p class="subtitulo">{{ 'disp.subtitulo' | t }}</p>
+
+                    @if (horarios().length === 0) {
+                        <p>{{ 'disp.vacio' | t }}</p>
+                    } @else {
+                        <ul class="horarios">
+                            @for (h of horarios(); track h.disponibilidadId) {
+                                <li [class.editando]="editandoId() === h.disponibilidadId">
+                                    <mat-icon aria-hidden="true">schedule</mat-icon>
+                                    <span class="texto-horario"><strong>{{ h.diaSemana | t:'dia' }}</strong> {{ h.horaInicio.substring(0, 5) }} - {{ h.horaFin.substring(0, 5) }}</span>
+                                    <button mat-icon-button type="button" (click)="editarHorario(h)" [attr.aria-label]="('disp.editar' | t) + ' ' + (h.diaSemana | t:'dia')">
+                                        <mat-icon>edit</mat-icon>
+                                    </button>
+                                    <button mat-icon-button type="button" (click)="eliminarHorario(h)" [attr.aria-label]="('disp.eliminar' | t) + ' ' + (h.diaSemana | t:'dia')">
+                                        <mat-icon>delete</mat-icon>
+                                    </button>
+                                </li>
+                            }
+                        </ul>
+                    }
+
+                    <form #formHorario="ngForm" (ngSubmit)="guardarHorario(formHorario)" novalidate class="form-horario">
+                        <mat-form-field class="campo" appearance="outline">
+                            <mat-label>{{ 'campo.dia' | t }}</mat-label>
+                            <mat-select name="diaSemana" [(ngModel)]="horario.diaSemana" required>
+                                @for (dia of dias; track dia) {
+                                    <mat-option [value]="dia">{{ dia | t:'dia' }}</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+                        <div class="fila-campos">
+                            <mat-form-field class="campo" appearance="outline">
+                                <mat-label>{{ 'campo.hora_inicio' | t }}</mat-label>
+                                <input matInput type="time" name="horaInicio" [(ngModel)]="horario.horaInicio" required>
+                            </mat-form-field>
+                            <mat-form-field class="campo" appearance="outline">
+                                <mat-label>{{ 'campo.hora_fin' | t }}</mat-label>
+                                <input matInput type="time" name="horaFin" [(ngModel)]="horario.horaFin" required>
+                            </mat-form-field>
+                        </div>
+                        <div class="acciones">
+                            @if (editandoId() !== null) {
+                                <button mat-button type="button" (click)="cancelarEdicion(formHorario)">{{ 'disp.cancelar_edicion' | t }}</button>
+                            }
+                            <button mat-flat-button type="submit">
+                                <mat-icon aria-hidden="true">{{ editandoId() === null ? 'add' : 'save' }}</mat-icon>
+                                {{ (editandoId() === null ? 'disp.agregar' : 'disp.actualizar') | t }}
+                            </button>
+                        </div>
+                    </form>
+                </mat-card-content>
+            </mat-card>
+        }
+    </div>
+</section>

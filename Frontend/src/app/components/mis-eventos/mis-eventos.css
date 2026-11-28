@@ -1,0 +1,17 @@
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+table {
+    min-width: 720px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.celda-acciones {
+    white-space: nowrap;
+}

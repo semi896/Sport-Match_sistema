@@ -1,0 +1,141 @@
+.volver {
+    margin-bottom: 16px;
+}
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.deporte {
+    color: var(--sm-primario);
+    font-weight: 500;
+    margin: 0 0 4px;
+}
+
+.acciones-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.boton-participar {
+    background: var(--sm-secundario) !important;
+    color: #ffffff !important;
+    height: 44px;
+}
+
+.inscrito {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--sm-secundario);
+    font-weight: 500;
+}
+
+.no-disponible {
+    color: var(--sm-error);
+    font-weight: 500;
+}
+
+.columnas {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.bloque {
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.titulo-bloque {
+    font-size: 20px;
+    margin: 16px 0 12px;
+}
+
+.datos {
+    margin: 0;
+    display: grid;
+    gap: 16px;
+}
+
+.datos dt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.datos dt mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.datos dd {
+    margin: 4px 0 0 24px;
+}
+
+.enlace-mapa {
+    margin-left: 8px;
+}
+
+.participantes {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.participantes li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--sm-borde);
+}
+
+.info-participante {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.info-participante span {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.clima-principal {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.clima-principal mat-icon {
+    color: #f59f00;
+}
+
+.fuente {
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.reportar {
+    color: var(--sm-error);
+}
+
+@media (max-width: 900px) {
+    .columnas {
+        grid-template-columns: 1fr;
+    }
+}

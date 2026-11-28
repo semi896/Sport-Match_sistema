@@ -1,0 +1,60 @@
+.columnas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.bloque {
+    border-radius: 12px;
+}
+
+.encabezado-perfil {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.encabezado-perfil h2 {
+    margin: 0;
+}
+
+.encabezado-perfil p {
+    margin: 4px 0 0;
+    color: #6c757d;
+}
+
+.avatar {
+    font-size: 56px;
+    width: 56px;
+    height: 56px;
+    color: var(--sm-primario);
+}
+
+.horarios {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+.horarios li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border-bottom: 1px solid var(--sm-borde);
+}
+
+.horarios li.editando {
+    background: #e7f1ff;
+}
+
+.texto-horario {
+    flex: 1;
+}
+
+.form-horario {
+    margin-top: 16px;
+}

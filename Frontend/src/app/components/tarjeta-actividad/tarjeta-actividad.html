@@ -1,0 +1,44 @@
+<mat-card class="tarjeta" appearance="outlined">
+    <mat-card-content>
+        <div class="cabecera">
+            <span class="deporte">
+                <mat-icon aria-hidden="true">{{ icono(actividad().nombreDeporte) }}</mat-icon>
+                {{ actividad().nombreDeporte | t:'deporte' }}
+            </span>
+            <span [class]="claseEstado(actividad().estado)">{{ actividad().estado | t:'estado' }}</span>
+        </div>
+
+        <h2 class="nombre">{{ actividad().nombre }}</h2>
+
+        <ul class="datos">
+            <li>
+                <mat-icon aria-hidden="true">event</mat-icon>
+                <span>{{ actividad().fechaHora | fecha }}</span>
+            </li>
+            <li>
+                <mat-icon aria-hidden="true">place</mat-icon>
+                <span>{{ actividad().direccionUbicacion }} · {{ actividad().distrito }}</span>
+            </li>
+            <li>
+                <mat-icon aria-hidden="true">signal_cellular_alt</mat-icon>
+                <span>{{ 'actividad.nivel' | t }}: {{ actividad().nivel | t:'nivel' }}</span>
+            </li>
+        </ul>
+
+        <div class="cupos">
+            <div class="barra-cupos" role="progressbar" [attr.aria-valuenow]="actividad().inscritos"
+                 aria-valuemin="0" [attr.aria-valuemax]="actividad().cupos"
+                 [attr.aria-label]="'actividad.cupos' | t">
+                <span [style.width.%]="(actividad().inscritos / actividad().cupos) * 100"></span>
+            </div>
+            <strong>{{ actividad().cuposDisponibles }}</strong> {{ 'actividad.cupos_libres' | t }}
+            ({{ actividad().inscritos }} {{ 'actividad.de' | t }} {{ actividad().cupos }})
+        </div>
+    </mat-card-content>
+    <mat-card-actions align="end">
+        <a mat-stroked-button [routerLink]="['/actividades', actividad().actividadId]">
+            {{ 'actividad.ver_detalle' | t }}
+            <span class="solo-lectores">: {{ actividad().nombre }}</span>
+        </a>
+    </mat-card-actions>
+</mat-card>

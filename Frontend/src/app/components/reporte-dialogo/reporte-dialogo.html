@@ -1,0 +1,31 @@
+<h2 mat-dialog-title>{{ (datos.tipo === 'ACTIVIDAD' ? 'rep.titulo_actividad' : 'rep.titulo_usuario') | t }}</h2>
+<form #formulario="ngForm" (ngSubmit)="enviar(formulario)" novalidate>
+    <mat-dialog-content>
+        <p class="nombre">{{ datos.nombre }}</p>
+        <p class="ayuda">{{ 'rep.ayuda' | t }}</p>
+
+        <mat-form-field class="campo" appearance="outline">
+            <mat-label>{{ 'campo.motivo' | t }}</mat-label>
+            <mat-select name="motivo" [(ngModel)]="motivo" required #campoMotivo="ngModel">
+                @for (opcion of motivos; track opcion) {
+                    <mat-option [value]="opcion">{{ opcion | t:'motivo' }}</mat-option>
+                }
+            </mat-select>
+            @if (campoMotivo.invalid && campoMotivo.touched) {
+                <mat-error>{{ 'validacion.obligatorio' | t }}</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field class="campo" appearance="outline">
+            <mat-label>{{ 'campo.detalle' | t }}</mat-label>
+            <textarea matInput name="descripcion" rows="4" maxlength="500" [(ngModel)]="descripcion"></textarea>
+            <mat-hint align="end">{{ descripcion.length }}/500</mat-hint>
+        </mat-form-field>
+
+        <p class="mensaje-error" role="alert" aria-live="assertive">{{ error() }}</p>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button mat-button type="button" mat-dialog-close>{{ 'rep.cancelar' | t }}</button>
+        <button mat-flat-button type="submit" [disabled]="enviando()">{{ 'rep.enviar' | t }}</button>
+    </mat-dialog-actions>
+</form>

@@ -1,0 +1,42 @@
+.volver {
+    margin-bottom: 16px;
+}
+
+.resumen {
+    background: #ffffff;
+    border: 1px solid var(--sm-borde);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.resumen h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.resumen p {
+    margin: 4px 0;
+}
+
+.barra-cupos {
+    height: 10px;
+    background: #e9ecef;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.barra-cupos span {
+    display: block;
+    height: 100%;
+    background: var(--sm-secundario);
+}
+
+table {
+    min-width: 640px;
+}
+
+.retirar {
+    color: var(--sm-error);
+}

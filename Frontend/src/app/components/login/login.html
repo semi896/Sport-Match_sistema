@@ -1,0 +1,41 @@
+<section class="pagina pagina-angosta">
+    <mat-card class="tarjeta-acceso">
+        <mat-card-content>
+            <h1>{{ 'login.titulo' | t }}</h1>
+            <p class="subtitulo">{{ 'login.subtitulo' | t }}</p>
+
+            <form #formulario="ngForm" (ngSubmit)="ingresar(formulario)" novalidate>
+                <mat-form-field class="campo" appearance="outline">
+                    <mat-label>{{ 'campo.email' | t }}</mat-label>
+                    <input matInput type="email" name="email" [(ngModel)]="email" required email autocomplete="email" #campoEmail="ngModel">
+                    <mat-icon matPrefix aria-hidden="true">mail</mat-icon>
+                    @if (campoEmail.invalid && campoEmail.touched) {
+                        <mat-error>{{ (campoEmail.errors?.['required'] ? 'validacion.obligatorio' : 'validacion.email') | t }}</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field class="campo" appearance="outline">
+                    <mat-label>{{ 'campo.contrasena' | t }}</mat-label>
+                    <input matInput [type]="verContrasena() ? 'text' : 'password'" name="contrasena" [(ngModel)]="contrasena" required autocomplete="current-password" #campoContrasena="ngModel">
+                    <mat-icon matPrefix aria-hidden="true">lock</mat-icon>
+                    <button mat-icon-button matSuffix type="button" (click)="verContrasena.set(!verContrasena())"
+                            [attr.aria-label]="'campo.mostrar_contrasena' | t" [attr.aria-pressed]="verContrasena()">
+                        <mat-icon>{{ verContrasena() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                    @if (campoContrasena.invalid && campoContrasena.touched) {
+                        <mat-error>{{ 'validacion.obligatorio' | t }}</mat-error>
+                    }
+                </mat-form-field>
+
+                <p class="mensaje-error" role="alert" aria-live="assertive">{{ error() }}</p>
+
+                <button mat-flat-button class="boton-ancho" type="submit" [disabled]="enviando()">{{ 'login.boton' | t }}</button>
+            </form>
+
+            <p class="pie-formulario">
+                {{ 'login.sin_cuenta' | t }}
+                <a routerLink="/registro">{{ 'login.crear_cuenta' | t }}</a>
+            </p>
+        </mat-card-content>
+    </mat-card>
+</section>

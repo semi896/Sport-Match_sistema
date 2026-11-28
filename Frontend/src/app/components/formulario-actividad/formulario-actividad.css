@@ -1,0 +1,12 @@
+.volver {
+    margin-bottom: 16px;
+}
+
+.bloque {
+    border-radius: 12px;
+}
+
+.cancelar {
+    color: var(--sm-error);
+    margin-right: auto;
+}

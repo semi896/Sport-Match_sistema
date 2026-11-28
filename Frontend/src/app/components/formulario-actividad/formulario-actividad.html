@@ -1,0 +1,89 @@
+<section class="pagina pagina-angosta">
+    <a mat-button routerLink="/organizador/actividades" class="volver">
+        <mat-icon aria-hidden="true">arrow_back</mat-icon>{{ 'general.volver' | t }}
+    </a>
+    <h1>{{ (esEdicion() ? 'form.titulo_editar' : 'form.titulo_nuevo') | t }}</h1>
+    <p class="subtitulo">{{ 'form.subtitulo' | t }}</p>
+
+    <mat-card appearance="outlined" class="bloque">
+        <mat-card-content>
+            <form #formulario="ngForm" (ngSubmit)="guardar(formulario)" novalidate>
+                <mat-form-field class="campo" appearance="outline">
+                    <mat-label>{{ 'campo.nombre_actividad' | t }}</mat-label>
+                    <input matInput name="nombre" [(ngModel)]="datos.nombre" required maxlength="100" #campoNombre="ngModel">
+                    @if (campoNombre.invalid && campoNombre.touched) {
+                        <mat-error>{{ 'validacion.obligatorio' | t }}</mat-error>
+                    }
+                </mat-form-field>
+
+                <div class="fila-campos">
+                    <mat-form-field class="campo" appearance="outline">
+                        <mat-label>{{ 'campo.deporte' | t }}</mat-label>
+                        <mat-select name="deporteId" [(ngModel)]="datos.deporteId" required #campoDeporte="ngModel">
+                            @for (deporte of deportes(); track deporte.deporteId) {
+                                <mat-option [value]="deporte.deporteId">{{ deporte.nombre | t:'deporte' }}</mat-option>
+                            }
+                        </mat-select>
+                        @if (campoDeporte.invalid && campoDeporte.touched) {
+                            <mat-error>{{ 'validacion.obligatorio' | t }}</mat-error>
+                        }
+                    </mat-form-field>
+                    <mat-form-field class="campo" appearance="outline">
+                        <mat-label>{{ 'campo.nivel' | t }}</mat-label>
+                        <mat-select name="nivel" [(ngModel)]="datos.nivel" required>
+                            @for (nivel of niveles; track nivel) {
+                                <mat-option [value]="nivel">{{ nivel | t:'nivel' }}</mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
+                <mat-form-field class="campo" appearance="outline">
+                    <mat-label>{{ 'campo.ubicacion' | t }}</mat-label>
+                    <mat-select name="ubicacionId" [(ngModel)]="datos.ubicacionId" required #campoUbicacion="ngModel">
+                        @for (ubicacion of ubicaciones(); track ubicacion.ubicacionId) {
+                            <mat-option [value]="ubicacion.ubicacionId">{{ ubicacion.distrito }} · {{ ubicacion.direccion }}</mat-option>
+                        }
+                    </mat-select>
+                    @if (campoUbicacion.invalid && campoUbicacion.touched) {
+                        <mat-error>{{ 'validacion.obligatorio' | t }}</mat-error>
+                    }
+                </mat-form-field>
+
+                <div class="fila-campos">
+                    <mat-form-field class="campo" appearance="outline">
+                        <mat-label>{{ 'campo.fecha_hora' | t }}</mat-label>
+                        <input matInput type="datetime-local" name="fechaHora" [(ngModel)]="datos.fechaHora" [min]="fechaMinima()" required #campoFecha="ngModel">
+                        @if (campoFecha.invalid && campoFecha.touched) {
+                            <mat-error>{{ 'validacion.obligatorio' | t }}</mat-error>
+                        }
+                    </mat-form-field>
+                    <mat-form-field class="campo" appearance="outline">
+                        <mat-label>{{ 'campo.cupos' | t }}</mat-label>
+                        <input matInput type="number" name="cupos" [(ngModel)]="datos.cupos" required min="1" max="100" #campoCupos="ngModel">
+                        @if (campoCupos.invalid && campoCupos.touched) {
+                            <mat-error>{{ 'validacion.cupos' | t }}</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+
+                <mat-form-field class="campo" appearance="outline">
+                    <mat-label>{{ 'campo.descripcion' | t }}</mat-label>
+                    <textarea matInput name="descripcion" rows="4" maxlength="300" [(ngModel)]="datos.descripcion"></textarea>
+                    <mat-hint align="end">{{ datos.descripcion.length }}/300</mat-hint>
+                </mat-form-field>
+
+                <p class="mensaje-error" role="alert" aria-live="assertive">{{ error() }}</p>
+
+                <div class="acciones">
+                    @if (esEdicion() && estadoActual() !== 'Cancelada') {
+                        <button mat-button type="button" class="cancelar" (click)="cancelarActividad()">{{ 'form.cancelar_actividad' | t }}</button>
+                    }
+                    <button mat-flat-button type="submit" [disabled]="enviando()">
+                        {{ (esEdicion() ? 'form.guardar' : 'form.publicar') | t }}
+                    </button>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+</section>

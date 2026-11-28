@@ -1,0 +1,42 @@
+<section class="pagina">
+    <h1>{{ 'mis.titulo' | t }}</h1>
+    <p class="subtitulo">{{ 'mis.subtitulo' | t }}</p>
+
+    @if (cargando()) {
+        <div class="cargando"><mat-spinner diameter="48" [attr.aria-label]="'general.cargando' | t"></mat-spinner></div>
+    } @else if (error()) {
+        <p class="mensaje-error" role="alert">{{ error() }}</p>
+    } @else if (participaciones().length === 0) {
+        <div class="vacio">
+            <mat-icon aria-hidden="true">event_busy</mat-icon>
+            <p>{{ 'mis.vacio' | t }}</p>
+            <a mat-flat-button routerLink="/actividades">{{ 'menu.buscar' | t }}</a>
+        </div>
+    } @else {
+        <div class="lista">
+            @for (p of participaciones(); track p.actividadId) {
+                <mat-card appearance="outlined" class="item">
+                    <mat-card-content class="contenido-item">
+                        <div class="info">
+                            <p class="deporte">{{ p.nombreDeporte | t:'deporte' }}</p>
+                            <h2>{{ p.nombreActividad }}</h2>
+                            <p><mat-icon aria-hidden="true">event</mat-icon>{{ p.fechaHora | fecha }}</p>
+                            <p><mat-icon aria-hidden="true">place</mat-icon>{{ p.direccionUbicacion }} · {{ p.distrito }}</p>
+                            <p class="detalle">{{ 'mis.inscrito_el' | t }} {{ p.fechaInscripcion | fecha:false }}</p>
+                        </div>
+                        <div class="lado">
+                            <span [class]="claseEstado(p.estadoParticipacion)">{{ p.estadoParticipacion | t:'estado' }}</span>
+                            @if (p.estadoActividad === 'Cancelada') {
+                                <span class="estado estado-cancelada">{{ 'estado.Cancelada' | t }}</span>
+                            }
+                            <a mat-stroked-button [routerLink]="['/actividades', p.actividadId]">{{ 'actividad.ver_detalle' | t }}</a>
+                            @if (puedeCancelar(p)) {
+                                <button mat-button type="button" class="cancelar" (click)="cancelar(p)">{{ 'actividad.cancelar_inscripcion' | t }}</button>
+                            }
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            }
+        </div>
+    }
+</section>
